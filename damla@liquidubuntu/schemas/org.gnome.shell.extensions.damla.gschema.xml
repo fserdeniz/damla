@@ -48,5 +48,9 @@
       <default>'auto'</default>
       <summary>Arayüz dili: auto ya da lang klasöründeki bir dilin kodu</summary>
     </key>
+    <key name="groups" type="s">
+      <default>'[]'</default>
+      <summary>Kayıtlı pencere grupları (JSON)</summary>
+    </key>
   </schema>
 </schemalist>

@@ -9,8 +9,10 @@ import {Bonds} from './bonds.js';
 import {DragGuide} from './dragGuide.js';
 import {Drops} from './drops.js';
 import {Folders} from './folders.js';
+import {Groups} from './groups.js';
 import {Helper} from './helper.js';
-import {setLanguage} from './i18n.js';
+import {setLanguage, t} from './i18n.js';
+import {NameCard} from './nameForm.js';
 import {closeSettings, openSettings, paced, read, unwatch, watch} from './settings.js';
 import {Shelf} from './shelf.js';
 import {TopBar} from './topBar.js';
@@ -52,9 +54,11 @@ export default class DamlaExtension extends Extension {
         this._bonds = new Bonds({
             isAway: window => this._guide?.isAway(window) ?? false,
             arrange: (kind, windows) => this._arranger.arrange(kind, windows),
+            save: (windows, at) => this._askGroup(windows, at),
         });
         this._arranger = new Arranger(this._bonds);
-        this._topBar = new TopBar(this._arranger);
+        this._groups = new Groups(this._bonds, this._arranger);
+        this._topBar = new TopBar(this._arranger, this._groups);
         watch('shelf', () => this._syncShelf(), this);
         this._syncShelf();
         this._findDocks();
@@ -66,6 +70,9 @@ export default class DamlaExtension extends Extension {
         this._shelf = null;
         this._topBar.destroy();
         this._topBar = null;
+        this._card?.close(false);
+        this._groups.destroy();
+        this._groups = null;
         this._arranger.destroy();
         this._arranger = null;
         this._bonds.destroy();
@@ -92,6 +99,21 @@ export default class DamlaExtension extends Extension {
         this._drops = null;
         this._icons = this._docks = this._closingDrops = null;
         closeSettings();
+    }
+
+    /// Camdaki yer iminden: grubun adı pencerelerin olduğu yerde sorulur.
+    _askGroup(all, at) {
+        const groups = this._groups, windows = groups.savable(all);
+        if (windows.length < 2)
+            return;
+        this._card?.close(false);
+        this._card = new NameCard(at, {
+            title: t('Grubu kaydet'), name: groups.suggest(windows),
+            icons: windows.map(w => Shell.WindowTracker.get_default().get_window_app(w).get_icon()),
+            verb: name => groups.find(name) ? t('Güncelle') : t('Kaydet'),
+            submit: name => groups.save(name, windows.filter(w => w.get_compositor_private())),
+            closed: () => (this._card = null),
+        });
     }
 
     _syncShelf() {

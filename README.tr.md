@@ -18,6 +18,8 @@ Damla, Ubuntu masaüstüne sıvı cam damlalar ekleyen bir GNOME Shell eklentisi
 
 **Birleşik pencereler.** Bir pencereyi ötekinin yanına sürükleyip kısa süre bekleyin, camla birleşirler. Birleşik pencereler birlikte taşınır, küçülür ve öne gelir. Aradaki camı sürükleyince ikisi birden boyutlanır. Camın üstüne gelince düzenler ve pencereleri ayıran makas çıkar.
 
+**Pencere grupları.** Camdaki yer imi düğmesi birleşik pencereleri bir adla kaydeder. Gruplar durum damlasında durur; tıklayınca kapalı uygulamalar açılır, hepsi eski yerine geçip yeniden birleşir. Dosyalar aynı klasörle açılır, öteki uygulamalarda hangi belgenin açılacağına uygulamanın kendisi karar verir.
+
 ## Gerekenler
 
 - Ubuntu 24.04 (GNOME 46)
@@ -51,6 +53,7 @@ Kaldırmak için: `./damla-kur.sh --kaldir`
 ```bash
 DAMLA_SADE=1 test/ayar.sh      # ayarlar
 DAMLA_SADE=1 test/birlik.sh    # birleşik pencereler ve düzenler
+DAMLA_SADE=1 test/grup.sh      # pencere gruplarını kaydetme ve açma
 DAMLA_SADE=1 test/dil.sh       # İngilizce arayüz ve dil değiştirme
 ```
 

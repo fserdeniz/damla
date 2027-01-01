@@ -18,6 +18,8 @@ Damla ("drop" in Turkish) is a GNOME Shell extension that adds liquid-glass drop
 
 **Joined windows.** Drag one window next to another and pause; they join with glass. Joined windows move, minimize and come forward together. Drag the glass to resize both sides. Hover it for layouts, and for the scissors that separate the windows.
 
+**Window groups.** The bookmark button on the glass saves joined windows under a name. Groups are listed in the status drop; click one and its closed apps start, every window returns to its place and they join again. Files reopens the same folder. Other apps decide for themselves which document to open.
+
 ## Requirements
 
 - Ubuntu 24.04 (GNOME 46)
@@ -51,6 +53,7 @@ The scripts in [`test/`](test/) start a separate GNOME session on an invisible d
 ```bash
 DAMLA_SADE=1 test/ayar.sh      # settings
 DAMLA_SADE=1 test/birlik.sh    # joined windows and layouts
+DAMLA_SADE=1 test/grup.sh      # saving and opening window groups
 DAMLA_SADE=1 test/dil.sh       # English interface and switching languages
 ```
 

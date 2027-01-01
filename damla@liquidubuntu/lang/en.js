@@ -66,6 +66,20 @@ export default {
     'Kopyalanamadı': 'Could not copy',
     'Çöpe atılamadı': 'Could not trash',
 
+    // Window groups
+    'Pencere grupları': 'Window groups',
+    'Grubun adı': 'Group name',
+    'Grubu kaydet': 'Save group',
+    'Kaydet': 'Save',
+    'Güncelle': 'Update',
+    'Yeniden adlandır': 'Rename',
+    'Sil': 'Delete',
+    '“{}” silinsin mi?': 'Delete “{}”?',
+    'Şimdiki pencereleri kaydet': 'Save current windows',
+    'Yan yana çalıştığınız pencereleri bir adla kaydedin, sonra tek tıkla hepsini aynı yerlerinde açın.': 'Save windows you use side by side under a name, then open them all in place with one click.',
+    '“{}” eksik açıldı': '“{}” opened partly',
+    'Gelmeyen: {}': 'Missing: {}',
+
     // Folders while dragging
     'Klasörler': 'Folders',
     'Ev': 'Home',

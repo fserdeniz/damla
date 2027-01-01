@@ -429,3 +429,79 @@
 .damla-reset:hover {
   background-color: rgba(255, 255, 255, 0.24);
 }
+
+/* Kayıtlı pencere grupları */
+.damla-card {
+  color: white;
+}
+
+.damla-app-icons {
+  spacing: 4px;
+}
+
+.damla-group-row {
+  spacing: 10px;
+}
+
+.damla-chips {
+  spacing: 6px;
+}
+
+.damla-chip {
+  padding: 6px 10px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: white;
+}
+
+.damla-chip:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.damla-chip:active {
+  background-color: rgb(53, 132, 228);
+}
+
+.damla-chip-name {
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+.damla-group {
+  border-radius: 12px;
+  padding-right: 4px;
+}
+
+.damla-group:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.damla-group-open {
+  padding: 0 8px 0 12px;
+  color: white;
+}
+
+.damla-group-question {
+  padding-left: 12px;
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.damla-text-button.small {
+  padding: 5px 12px;
+  margin-left: 6px;
+  font-size: 10pt;
+}
+
+.damla-text-button.danger {
+  background-color: rgb(192, 28, 40);
+}
+
+.damla-text-button.danger:hover {
+  background-color: rgb(224, 64, 64);
+}
+
+.damla-hint {
+  font-size: 10pt;
+  color: rgba(255, 255, 255, 0.78);
+}

@@ -17,12 +17,12 @@ const BUTTONS = Clutter.ModifierType.BUTTON1_MASK | Clutter.ModifierType.BUTTON2
 /// Üst barda saatin ve durum simgelerinin altından cam damla sarkıtır.
 /// Tıklama olduğu gibi Ubuntu'nun kendi menüsünü açar.
 export class TopBar {
-    constructor(arranger) {
+    constructor(arranger, groups) {
         this._battery = new Battery();
         this._closing = new Set();
         this._buttons = [];
         this._watch(Main.panel.statusArea.dateMenu, () => read('clock-drop') ? new ClockContent() : null);
-        this._watch(Main.panel.statusArea.quickSettings, () => new StatusContent(this._battery, arranger));
+        this._watch(Main.panel.statusArea.quickSettings, () => new StatusContent(this._battery, arranger, groups));
         Main.overview.connectObject('showing', () => this._close(), this);
     }
 

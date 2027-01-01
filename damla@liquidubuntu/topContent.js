@@ -10,6 +10,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {getMixerControl} from 'resource:///org/gnome/shell/ui/status/volume.js';
 
+import {GroupRow} from './groupsPage.js';
 import {t} from './i18n.js';
 import {shellSliders, systemButtons, Tiles} from './quickTiles.js';
 import {clamp01} from './drops.js';
@@ -200,7 +201,7 @@ export class ClockContent extends Content {
 
 /// Kaydırıcılar, Ubuntu'nun hızlı ayar düğmeleri, pil ve sistem düğmeleri.
 export class StatusContent extends Content {
-    constructor(battery, arranger) {
+    constructor(battery, arranger, groups) {
         super(STATUS_WIDTH);
         const close = () => this.onClose?.();
         this.page = null;
@@ -220,6 +221,8 @@ export class StatusContent extends Content {
         this.main.add_child(this.tiles.actor);
         this.layouts = new LayoutRow(arranger, close);
         this.main.add_child(this.layouts.actor);
+        this.groups = new GroupRow(groups, {close, openPage: (Page, item) => this.openPage(Page, item)});
+        this.main.add_child(this.groups.actor);
         this._buildBattery(battery);
         this.system = systemButtons(close, iconButton);
         this.main.add_child(this.system);
@@ -248,6 +251,7 @@ export class StatusContent extends Content {
         this._settingsLabel.text = this.settings.accessible_name = t('Damla ayarları');
         this.tiles.translate();
         this.layouts.translate();
+        this.groups.translate();
         this.sliders.forEach(s => s.sync());
         this._showVolume();
         this._syncBattery();

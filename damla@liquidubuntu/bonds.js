@@ -23,6 +23,7 @@ const SCREEN_EDGE = 18;     // Ubuntu'nun ekran kenarına yaslamasına karışma
 const SETTLE = 180;         // elle olmayan değişiklikten sonra denetleme (ms)
 const HOVER_DWELL = 110;    // camın üstünde: ayırma düğmesi belirsin (ms)
 const BUTTON = 34;
+const ICONS = {cut: 'edit-cut-symbolic', save: 'bookmark-new-symbolic'};
 const DRAG_TICK = 16;
 const CLICK = 4;            // bundan az oynayan basış sürükleme sayılmaz (px)
 
@@ -42,7 +43,7 @@ const overlaps = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width &&
 /// Yan yana getirilen pencereleri camla birleştirir: birlikte taşınır, ortak kenarları
 /// birlikte boyutlanır, birlikte küçülür ve öne gelirler.
 export class Bonds {
-    /// host: {isAway(window), arrange(kind, windows)}
+    /// host: {isAway(window), arrange(kind, windows), save(windows, [x, y])}
     /// isAway: dosya sürüklerken imlecin altına getirilen pencere
     constructor(host) {
         this._host = host;
@@ -93,6 +94,11 @@ export class Bonds {
             this._unwatch(window);
         Main.layoutManager.untrackChrome(this._button);
         this._button.destroy();
+    }
+
+    /// Kullanıcı şu anda bir pencereyi ya da camı sürüklüyor mu
+    get grabbed() {
+        return !!this._grab || !!this._drag;
     }
 
     get links() {
@@ -733,27 +739,29 @@ export class Bonds {
 
     _placeButton() {
         const {seam} = this._hovered.glass;
-        const main = seam.start + seam.gap / 2 - BUTTON / 2, cross = seam.from + (seam.length - this._buttonLength) / 2;
+        const main = seam.start + seam.gap / 2 - BUTTON / 2, cross = seam.from + (seam.length - this._buttonLength) / 2 + this._buttonShift;
         this._button.set_position(...(this._hovered.axis === 'x' ? [main, cross] : [cross, main]).map(Math.round));
     }
 
-    /// Makas ortada; cam yeterince uzunsa iki yanında düzenler
+    /// Cam yeterince uzunsa makasın iki yanında düzenler, sonda grubu kaydetme
     _fillButton(link) {
         const n = this.group(link.a).length;
-        const kinds = link.glass.seam.length >= BUTTON * (LAYOUTS.length + 3) ? LAYOUTS : [];
+        const kinds = link.glass.seam.length >= BUTTON * (LAYOUTS.length + 4) ? LAYOUTS : [];
         const half = kinds.length / 2;
-        const actions = [...kinds.slice(0, half), 'cut', ...kinds.slice(half)];
+        const actions = [...kinds.slice(0, half), 'cut', ...kinds.slice(half), ...kinds.length ? ['save'] : []];
         this._button.destroy_all_children();
         this._button.vertical = link.axis === 'x';
         for (const action of actions) {
             const cell = new St.Bin({
                 style_class: 'damla-bond-cell', reactive: true, track_hover: true, width: BUTTON, height: BUTTON,
-                child: action === 'cut' ? new St.Icon({icon_name: 'edit-cut-symbolic', icon_size: 15}) : layoutIcon(action, n),
+                child: ICONS[action] ? new St.Icon({icon_name: ICONS[action], icon_size: 15}) : layoutIcon(action, n),
             });
             cell.action = action;
             this._button.add_child(cell);
         }
         this._buttonLength = BUTTON * actions.length;
+        // Makas hep camın ortasında, imlecin altında kalır
+        this._buttonShift = BUTTON * ((actions.length - 1) / 2 - actions.indexOf('cut'));
         this._button.set_size(...(link.axis === 'x' ? [BUTTON, this._buttonLength] : [this._buttonLength, BUTTON]));
     }
 
@@ -776,7 +784,7 @@ export class Bonds {
             this._hoverId = 0;
             this._hovered = link;
             this._fillButton(link);
-            link.glass.setHover(this._buttonLength);
+            link.glass.setHover(this._buttonLength, this._buttonShift);
             this._placeButton();
             this._button.opacity = 0;
             this._button.show();
@@ -873,6 +881,8 @@ export class Bonds {
             this._cancelHover();
             if (action === 'cut')
                 this._cut(drag.link);
+            else if (action === 'save')
+                this._host.save(this.group(drag.link.a), [drag.x, drag.y]);
             else
                 this._host.arrange(action, this.group(drag.link.a));
         }

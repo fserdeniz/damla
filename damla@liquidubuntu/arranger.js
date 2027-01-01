@@ -165,6 +165,52 @@ export class Arranger {
         }, windows);
     }
 
+    /// Kayıtlı grubu yerleştirir. entries: [{window, rect, maximized}] alttan üste, links: [[a, b, axis]]
+    /// first değilse süren açılışa yeni pencere katılmıştır: geri alınca ilk yerler geçerlidir.
+    restore(entries, links, first) {
+        this._endFlow();
+        const windows = entries.map(e => e.window), workspace = global.workspace_manager.get_active_workspace();
+        if (first) {
+            this._forget();
+            this._remember(windows);
+        }
+        this._bonds.rejoin(windows, this._bonds.links.filter(l => windows.includes(l.a) && windows.includes(l.b))
+            .map(l => [l.a, l.b, l.axis, l.gap]));
+        this._bonds.apply(() => {
+            for (const window of windows) {
+                if (!window.located_on_workspace(workspace))
+                    window.change_workspace(workspace);
+                if (window.minimized) {
+                    this._skipEffect(window);
+                    window.unminimize();
+                }
+                if (window.is_fullscreen())
+                    window.unmake_fullscreen();
+            }
+        });
+        this._move(windows, () => {
+            for (const {window, rect, maximized} of entries) {
+                this._loosen(window);
+                placeWindow(window, rect.x, rect.y, rect.width, rect.height);
+                if (maximized) {
+                    this._skipEffect(window);
+                    window.maximize(maximized);
+                }
+            }
+            return links.map(([a, b, axis]) => [a, b, axis, seamOf(a.get_frame_rect(), b.get_frame_rect(), axis).gap])
+                .filter(([,,, gap]) => gap >= 0 && gap <= 60);
+        });
+        this._bonds.apply(() => windows.forEach(w => w.raise()));
+        if (first)
+            windows.at(-1).activate(global.get_current_time());
+        for (const item of this._before?.items ?? [])
+            item.result = copy(item.window.get_frame_rect());
+    }
+
+    forget() {
+        this._forget();
+    }
+
     /// Art arda düzen denenirken ilk yerler korunur.
     _remember(windows) {
         const old = this._before;

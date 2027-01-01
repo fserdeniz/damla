@@ -86,6 +86,7 @@ export class BondGlass {
         this._springs = {
             length: new Spring(0, 150, 20), bulge: new Spring(0, 260, 20), stretch: new Spring(0, 240, 22), fade: new Spring(0, 220, 30),
         };
+        this._shift = 0;
         this._leaving = false;
         this._clones = [];
 
@@ -119,6 +120,7 @@ export class BondGlass {
 
     /// Yanaşınca ortada beliren damla
     hint() {
+        this._shift = 0;
         this._aim({length: HINT_LENGTH, bulge: HINT, fade: 1});
     }
 
@@ -126,8 +128,10 @@ export class BondGlass {
         this._aim({length: 1, bulge: 0, fade: 1});
     }
 
-    /// length: kabarcığın cam boyunca uzunluğu; 0 ise kabarcık yok
-    setHover(length) {
+    /// length: kabarcığın cam boyunca uzunluğu, 0 ise kabarcık yok; shift: ortasının camın ortasından kayması
+    setHover(length, shift = 0) {
+        if (length)
+            this._shift = shift;
         if (!this._leaving && this._shown)
             this._aim({bulge: length ? BULGE : 0, stretch: Math.max(0, length / 2 - BULGE)});
     }
@@ -270,7 +274,7 @@ export class BondGlass {
         this._effect.update({
             first: box(a), second: box(b),
             slab: [cx - ox, cy - oy, along ? thickness / 2 : half, along ? half : thickness / 2],
-            bulge: [cx - ox, cy - oy, Math.max(bulge.value, 0)],
+            bulge: [cx - ox + (along ? 0 : this._shift), cy - oy + (along ? this._shift : 0), Math.max(bulge.value, 0)],
             stretch: along ? [0, Math.max(stretch.value, 0)] : [Math.max(stretch.value, 0), 0],
             opacity: [clamp01(fade.value)],
         });
