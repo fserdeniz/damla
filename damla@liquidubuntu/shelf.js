@@ -11,6 +11,7 @@ import {InjectionManager} from 'resource:///org/gnome/shell/extensions/extension
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {call, listFolder} from './files.js';
+import {t} from './i18n.js';
 import {paced, read, unwatch, watch} from './settings.js';
 import {ShelfDrop, THUMB} from './shelfDrop.js';
 import {TextIndex} from './shelfText.js';
@@ -36,11 +37,11 @@ const ATTRIBUTES = 'standard::name,standard::type,standard::is-hidden,standard::
 function ageText(time) {
     const minutes = Math.floor((Date.now() / 1000 - time) / 60);
     if (minutes < 1)
-        return 'Az önce';
+        return t('Az önce');
     if (minutes < 60)
-        return `${minutes} dk önce`;
+        return t('{} dk önce', minutes);
     if (minutes < 24 * 60)
-        return `${Math.floor(minutes / 60)} sa önce`;
+        return t('{} sa önce', Math.floor(minutes / 60));
     return GLib.DateTime.new_from_unix_local(time).format('%-d %B, %H:%M');
 }
 
@@ -236,9 +237,9 @@ export class Shelf {
             items = items.filter(i => matches.has(i.path));
         }
         const count = items.length, waiting = this._texts?.pending ?? 0;
-        let text = `Tüm görüntüler · ${count}`;
+        let text = t('Tüm görüntüler · {}', count);
         if (query)
-            text = (count ? `${count} sonuç` : 'Sonuç yok') + (waiting ? ` · ${waiting} görüntü okunuyor` : '');
+            text = (count ? t('{} sonuç', count) : t('Sonuç yok')) + (waiting ? ` · ${t('{} görüntü okunuyor', waiting)}` : '');
         items = items.slice(0, LIMIT);
 
         const drop = this._drop;
@@ -506,7 +507,7 @@ export class Shelf {
         try {
             Gio.AppInfo.launch_default_for_uri(uri, global.create_app_launch_context(0, -1));
         } catch (e) {
-            Main.notifyError('Açılamadı', e.message);
+            Main.notifyError(t('Açılamadı'), e.message);
         }
     }
 
@@ -516,10 +517,10 @@ export class Shelf {
                 'load_bytes_finish', this._cancellable);
             St.Clipboard.get_default().set_content(St.ClipboardType.CLIPBOARD, item.type, bytes);
             if (this._drop?.cards.includes(card))
-                card.say('Kopyalandı');
+                card.say(t('Kopyalandı'));
         } catch {
             if (this._drop?.cards.includes(card))
-                card.say('Kopyalanamadı');
+                card.say(t('Kopyalanamadı'));
         }
     }
 
@@ -535,7 +536,7 @@ export class Shelf {
             this._syncNub();
         } catch {
             if (this._drop?.cards.includes(card))
-                card.say('Çöpe atılamadı');
+                card.say(t('Çöpe atılamadı'));
         }
     }
 }

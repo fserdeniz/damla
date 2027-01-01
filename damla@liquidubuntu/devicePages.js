@@ -2,8 +2,9 @@ import Clutter from 'gi://Clutter';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 
+import {t} from './i18n.js';
 import {ListPage} from './listPage.js';
-import {turkish} from './widgets.js';
+import {shellName} from './widgets.js';
 
 // Kabuk gibi: kütüphane yoksa Bluetooth düğmesi de yoktur, eklentinin kalanı çalışır
 const {AdapterState, BatteryType} =
@@ -17,7 +18,7 @@ export class BluetoothPage extends ListPage {
         this._pending = new Map();      // aygıt yolu → istenen durum
         this._failed = new Set();
         this.settings = new St.Button({
-            style_class: 'damla-text-button', label: 'Yeni aygıt eşle…', x_align: Clutter.ActorAlign.END,
+            style_class: 'damla-text-button', label: t('Yeni aygıt eşle…'), x_align: Clutter.ActorAlign.END,
         });
         this.settings.connect('clicked', () => {
             this._host.close();
@@ -41,8 +42,8 @@ export class BluetoothPage extends ListPage {
     get emptyText() {
         const state = this._client.adapter_state;
         if (state === AdapterState.TURNING_ON)
-            return 'Bluetooth açılıyor…';
-        return this.on ? 'Eşlenmiş aygıt yok' : 'Bluetooth kapalı';
+            return t('Bluetooth açılıyor…');
+        return this.on ? t('Eşlenmiş aygıt yok') : t('Bluetooth kapalı');
     }
 
     get busy() {
@@ -64,15 +65,15 @@ export class BluetoothPage extends ListPage {
             .map(device => {
                 const key = device.get_object_path();
                 const {connected} = device;
-                let status = '', action = connected ? 'Bağlantıyı kes' : 'Bağlan';
+                let status = '', action = connected ? t('Bağlantıyı kes') : t('Bağlan');
                 if (this._pending.has(key)) {
-                    status = this._pending.get(key) ? 'Bağlanıyor…' : 'Ayrılıyor…';
+                    status = this._pending.get(key) ? t('Bağlanıyor…') : t('Ayrılıyor…');
                     action = null;
                 } else if (connected) {
                     status = device.battery_type === BatteryType.PERCENTAGE
-                        ? `Bağlı · %${Math.round(device.battery_percentage)}` : 'Bağlı';
+                        ? t('Bağlı · %{}', Math.round(device.battery_percentage)) : t('Bağlı');
                 } else if (this._failed.has(key)) {
-                    status = 'Bağlanılamadı';
+                    status = t('Bağlanılamadı');
                     action = null;
                 }
                 return {
@@ -110,7 +111,7 @@ export class PowerPage extends ListPage {
     }
 
     get title() {
-        return 'Güç Modu';
+        return t('Güç Modu');
     }
 
     get on() {
@@ -118,7 +119,7 @@ export class PowerPage extends ListPage {
     }
 
     get emptyText() {
-        return 'Güç modu kullanılamıyor';
+        return t('Güç modu kullanılamıyor');
     }
 
     _onLeave() {
@@ -128,8 +129,8 @@ export class PowerPage extends ListPage {
     items() {
         const active = this._toggle._proxy.ActiveProfile;
         return [...this._toggle._profileItems].map(([key, item]) => ({
-            key, name: turkish(item.label.text), icon: `power-profile-${key}-symbolic`,
-            status: key === active ? 'Seçili' : '', checked: key === active,
+            key, name: shellName(item.label.text), icon: `power-profile-${key}-symbolic`,
+            status: key === active ? t('Seçili') : '', checked: key === active,
         }));
     }
 

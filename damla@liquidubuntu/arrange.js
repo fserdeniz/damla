@@ -1,3 +1,5 @@
+import {mark} from './i18n.js';
+
 // Pencere düzenleri: yalnızca hesap. Düzen, x ya da y yönünde bölünen bir ağaçtır;
 // yapraklar yerlerin sırasıdır.
 
@@ -31,8 +33,9 @@ const TREES = {
     },
 };
 
-const NAMES = {columns: 'Sütunlar', grid: 'Izgara', main: 'Biri büyük', bento: 'Karışık'};
-const PAIR_NAMES = {columns: 'Yan yana', grid: 'Alt alta', main: 'Soldaki büyük', bento: 'Sağdaki büyük'};
+const NAMES = {columns: mark('Sütunlar'), grid: mark('Izgara'), main: mark('Biri büyük'), bento: mark('Karışık')};
+const PAIR_NAMES = {columns: mark('Yan yana'), grid: mark('Alt alta'), main: mark('Soldaki büyük'), bento: mark('Sağdaki büyük')};
+/// Düzenin adı, çevrilmemiş
 export const layoutName = (kind, n) => (n === 2 ? PAIR_NAMES : NAMES)[kind];
 
 /// Bir dalın sığabildiği en küçük boy

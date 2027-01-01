@@ -10,10 +10,12 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Slider} from 'resource:///org/gnome/shell/ui/slider.js';
 import {getMixerControl} from 'resource:///org/gnome/shell/ui/status/volume.js';
 
+import {t} from './i18n.js';
 import {shellSliders, systemButtons, Tiles} from './quickTiles.js';
 import {clamp01} from './drops.js';
 import {Spring} from './spring.js';
 import {LayoutRow} from './layoutRow.js';
+import {unwatch, watch} from './settings.js';
 import {SettingsPage} from './settingsPage.js';
 import {iconButton, label} from './widgets.js';
 
@@ -27,7 +29,7 @@ const DeviceProxy = Gio.DBusProxy.makeProxyWrapper(
 const duration = seconds => {
     const minutes = Math.round(seconds / 60);
     const h = Math.floor(minutes / 60), m = minutes % 60;
-    return [h && `${h} sa`, (m || !h) && `${m} dk`].filter(Boolean).join(' ');
+    return [h && t('{} sa', h), (m || !h) && t('{} dk', m)].filter(Boolean).join(' ');
 };
 
 /// Ekran pilinin durumu; damlalar açılıp kapanırken bağlantı açık kalır.
@@ -58,13 +60,13 @@ export class Battery {
         const {CHARGING, DISCHARGING, FULLY_CHARGED} = UPower.DeviceState;
         const charging = State === CHARGING;
         const time = charging ? TimeToFull : State === DISCHARGING ? TimeToEmpty : 0;
-        let text = 'Prize takılı';
+        let text = t('Prize takılı');
         if (State === FULLY_CHARGED)
-            text = 'Tam dolu';
+            text = t('Tam dolu');
         else if (charging)
-            text = time > 0 ? `${duration(time)} sonra dolu` : 'Şarj oluyor';
+            text = time > 0 ? t('{} sonra dolu', duration(time)) : t('Şarj oluyor');
         else if (State === DISCHARGING)
-            text = time > 0 ? `${duration(time)} kaldı` : 'Pilde';
+            text = time > 0 ? t('{} kaldı', duration(time)) : t('Pilde');
         const level = 10 * Math.floor(percent / 10);
         return {
             percent, text, charging,
@@ -148,7 +150,7 @@ export class ClockContent extends Content {
         const now = GLib.DateTime.new_now_local();
         const h24 = this._settings.get_string('clock-format') === '24h';
         this._time.text = now.format(h24 ? '%H:%M' : '%-I:%M %p');
-        this._date.text = now.format('%-d %B %A');
+        this._date.text = now.format(t('%-d %B %A'));
     }
 
     _buildMedia() {
@@ -224,18 +226,31 @@ export class StatusContent extends Content {
         this._buildFooter();
         this._syncVolume();
         this._syncBattery();
+        watch('language', () => this._translate(), this);
+        this.actor.connect('destroy', () => unwatch(this));
     }
 
     /// Ubuntu'nun ayar dişlisiyle karışmasın diye adı yazar.
     _buildFooter() {
         const row = new St.BoxLayout({style_class: 'damla-footer-row'});
         row.add_child(new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 14, y_align: Clutter.ActorAlign.CENTER}));
-        row.add_child(new St.Label({text: 'Damla ayarları', y_align: Clutter.ActorAlign.CENTER}));
+        this._settingsLabel = new St.Label({text: t('Damla ayarları'), y_align: Clutter.ActorAlign.CENTER});
+        row.add_child(this._settingsLabel);
         this.settings = new St.Button({
-            style_class: 'damla-footer', child: row, x_align: Clutter.ActorAlign.CENTER, accessible_name: 'Damla ayarları',
+            style_class: 'damla-footer', child: row, x_align: Clutter.ActorAlign.CENTER, accessible_name: t('Damla ayarları'),
         });
         this.settings.connect('clicked', () => this.openPage(SettingsPage, null));
         this.main.add_child(this.settings);
+    }
+
+    /// Dil ayarlar sayfasından değişince arkadaki ana sayfa da çevrilir.
+    _translate() {
+        this._settingsLabel.text = this.settings.accessible_name = t('Damla ayarları');
+        this.tiles.translate();
+        this.layouts.translate();
+        this.sliders.forEach(s => s.sync());
+        this._showVolume();
+        this._syncBattery();
     }
 
     /// Ana sayfanın yerine, damla kapanmadan, verilen öğenin listesini getirir.
@@ -335,7 +350,7 @@ export class StatusContent extends Content {
         item.slider.bind_property('value', slider, 'value', flags | GObject.BindingFlags.BIDIRECTIONAL);
         item.bind_property('icon-reactive', button, 'reactive', flags);
         const sync = () => {
-            percent.text = `%${Math.round(slider.value * 100)}`;
+            percent.text = t('%{}', Math.round(slider.value * 100));
             button.child.gicon = item.gicon ?? new Gio.ThemedIcon({name: item.icon_name ?? 'image-missing-symbolic'});
             if (row.visible !== item.visible) {
                 row.visible = item.visible;
@@ -348,7 +363,7 @@ export class StatusContent extends Content {
             row.add_child(child);
         this.main.add_child(row);
         sync();     // eklenen parça görünür olur; gizleme sonra gelmeli
-        return {row, slider, item};
+        return {row, slider, item, sync};
     }
 
     _buildVolume() {
@@ -407,7 +422,7 @@ export class StatusContent extends Content {
             this._slider.value = Math.min(value, 1);
             this._syncing = false;
         }
-        this._volumeText.text = `%${Math.round(value * 100)}`;
+        this._volumeText.text = t('%{}', Math.round(value * 100));
         const level = value <= 0 ? 'muted' : value < 0.34 ? 'low' : value < 0.67 ? 'medium' : 'high';
         this._mute.child.icon_name = `audio-volume-${level}-symbolic`;
     }
@@ -442,7 +457,7 @@ export class StatusContent extends Content {
         this._batteryBox.visible = !!state;
         if (state) {
             this._batteryIcon.icon_name = state.icon;
-            this._batteryPercent.text = `%${state.percent}`;
+            this._batteryPercent.text = t('%{}', state.percent);
             this._batteryText.text = state.text;
             this._fill.style_class = `damla-fill${state.charging ? ' charging' : state.low ? ' low' : ''}`;
             this._fill.set_size((STATUS_WIDTH - 2 * PADDING) * state.percent / 100, 6);

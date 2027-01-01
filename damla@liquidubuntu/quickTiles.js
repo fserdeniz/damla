@@ -7,8 +7,9 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {QuickMenuToggle, QuickToggle} from 'resource:///org/gnome/shell/ui/quickSettings.js';
 
 import {BluetoothPage, PowerPage} from './devicePages.js';
+import {t} from './i18n.js';
 import {WifiPage} from './wifiPage.js';
-import {press, turkish} from './widgets.js';
+import {press, shellName} from './widgets.js';
 
 const COLUMNS = 2;
 const SPACING = 8;
@@ -68,8 +69,8 @@ class Tile {
     }
 
     set({title, subtitle, gicon, checked, reactive = true}) {
-        this._title.text = turkish(title);
-        this._subtitle.text = turkish(subtitle);
+        this._title.text = shellName(title);
+        this._subtitle.text = shellName(subtitle);
         this._subtitle.visible = this._subtitle.text !== '';
         this._icon.gicon = gicon;
         this.checked = checked;
@@ -90,6 +91,7 @@ export class Tiles {
         this._layout = new Clutter.GridLayout({column_spacing: SPACING, row_spacing: SPACING});
         this.actor = new St.Widget({layout_manager: this._layout});
         this._entries = [];
+        this._syncs = [];
 
         const qs = quickSettings();
         const skipped = qs?._backgroundApps?.quickSettingsItems ?? [];
@@ -110,6 +112,10 @@ export class Tiles {
 
     get tiles() {
         return this._entries.filter(e => e.visible()).map(e => e.tile);
+    }
+
+    translate() {
+        this._syncs.forEach(sync => sync());
     }
 
     _mirror(item) {
@@ -156,6 +162,7 @@ export class Tiles {
         });
         tile.item = item;
         sync();
+        this._syncs.push(sync);
         this._entries.push({tile, visible: () => item.visible});
     }
 
@@ -166,7 +173,7 @@ export class Tiles {
         const sync = () => {
             const on = !settings.get_boolean('show-banners');
             tile.set({
-                title: 'Rahatsız Etme', subtitle: null, checked: on,
+                title: t('Rahatsız Etme'), subtitle: null, checked: on,
                 gicon: new Gio.ThemedIcon({
                     name: on ? 'notifications-disabled-symbolic' : 'preferences-system-notifications-symbolic',
                 }),
@@ -177,6 +184,7 @@ export class Tiles {
             settings.set_boolean('show-banners', !settings.get_boolean('show-banners')));
         tile.id = 'dnd';
         sync();
+        this._syncs.push(sync);
         this._entries.push({tile, visible: () => true});
     }
 

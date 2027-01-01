@@ -44,5 +44,9 @@
       <default>'normal'</default>
       <summary>Damlaların açılma hızı</summary>
     </key>
+    <key name="language" type="s">
+      <default>'auto'</default>
+      <summary>Arayüz dili: auto ya da lang klasöründeki bir dilin kodu</summary>
+    </key>
   </schema>
 </schemalist>

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Görünmez X11 ekranında, sizin ayarlarınızın kopyasıyla ayrı bir GNOME oturumu.
 # DAMLA_HOME: sahte ev klasörü (gerçek dosyalarla çalışan uygulamalar için)
+# DAMLA_DIL: arayüz dili (tr); en, auto
 # DAMLA_SADE=1: ayarlarınız ve temanız yerine temiz bir Ubuntu (dock altta)
 #   lab.sh start [GENxYÜK] | stop | eval 'js' | app komut... | shot dosya.png
 here="$(cd "$(dirname "$0")" && pwd)"; T=${DAMLA_LAB:-${TMPDIR:-/tmp}/damla-lab-$UID}; D=${DAMLA_DISPLAY:-77}
@@ -34,6 +35,7 @@ gsettings set org.gnome.shell welcome-dialog-last-shown-version 99
 gsettings reset-recursively org.gnome.nautilus.window-state
 # Sizin Damla ayarlarınız sınamaları değiştirmesin
 gsettings --schemadir $here/../damla@liquidubuntu/schemas reset-recursively org.gnome.shell.extensions.damla
+gsettings --schemadir $here/../damla@liquidubuntu/schemas set org.gnome.shell.extensions.damla language ${DAMLA_DIL:-tr}
 exec gnome-shell --x11
 IN
   setsid dbus-run-session -- bash $T/inner.sh > $T/shell.log 2>&1 &

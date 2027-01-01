@@ -2,7 +2,9 @@ import Clutter from 'gi://Clutter';
 import Pango from 'gi://Pango';
 import St from 'gi://St';
 
-// Sistem dili İngilizceyse kabuğun adları damlanın geri kalanı gibi Türkçe görünsün.
+import {language} from './i18n.js';
+
+// Sistem dili İngilizce, Damla Türkçeyse kabuğun adları da Türkçe görünsün.
 // Listede olmayan adlar (ağ ve aygıt adları, başka diller) olduğu gibi kalır.
 const TURKISH = {
     'Wired': 'Kablolu', 'Mobile': 'Mobil', 'Tethering': 'Bağlantı Paylaşımı',
@@ -12,7 +14,8 @@ const TURKISH = {
     'Connected': 'Bağlı', 'Connecting…': 'Bağlanıyor…', 'Disconnected': 'Bağlı değil',
 };
 
-export const turkish = text =>
+/// Kabuğun verdiği ad, Damla'nın diliyle
+export const shellName = text => language() !== 'tr' ? text ?? '' :
     TURKISH[text] ?? text?.replace(/^(\d+) Connected$/, '$1 aygıt bağlı') ?? '';
 
 export const label = (style_class, params = {}) => {

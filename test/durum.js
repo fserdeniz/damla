@@ -4,6 +4,8 @@ run(async () => {
   const settled = () => b().drop && !b().drop._timeline.is_playing(), closed = () => !b().drop && !b()._closing.size;
   const open = async () => { move(W / 2, 700); await until(closed); await wait(200); move(...center(qs)); await until(settled, 12000); await wait(200); return b().drop; };
   const hit = async a => { move(...center(a)); await wait(150); await click(); await wait(250); };
+  // Tema değişince kabuk bir süre meşgul kalır; sonuç beklenir, süresi yazılır
+  const late = async (n, f) => { const t = now(); ok(n, await until(f)); R.push(n + ": " + Math.round((now() - t) / 1000) + " ms"); };
   let clicks = 0; const fake = new QuickMenuToggle({title: "Deneme", subtitle: "Connected", icon_name: "bluetooth-active-symbolic"}); fake.connect("clicked", () => { clicks++; fake.checked = !fake.checked; }); fake.menu.addAction("Aygıt", () => {}); qs.menu.addItem(fake);
   for (const i of [qs._bluetooth, qs._rfkill]) i.quickSettingsItems[0].visible = true; // laboratuvarda servisleri yok
   let d = await open(), c = d._content; const T = () => c.tiles.tiles, by = t => T().find(x => x.item?.title === t || x.id === t);
@@ -15,8 +17,8 @@ run(async () => {
   const f = by("Deneme"); await hit(f.button); ok("tıklama asıl düğmeye bir kez gidiyor", clicks === 1 && f.checked, clicks); fake.subtitle = "2 Connected"; ok("değişiklik anında yansıyor", f._subtitle.text === "2 aygıt bağlı", f._subtitle.text);
   const iface = new imports.gi.Gio.Settings({schema_id: "org.gnome.desktop.interface"}), nl = new imports.gi.Gio.Settings({schema_id: "org.gnome.settings-daemon.plugins.color"}), nt = new imports.gi.Gio.Settings({schema_id: "org.gnome.desktop.notifications"});
   const s0 = iface.get_string("color-scheme"); await hit(by("Dark Style").button); await wait(700); ok("koyu stil", iface.get_string("color-scheme") !== s0); await hit(by("Dark Style").button); await wait(700); ok("koyu stil geri", iface.get_string("color-scheme") === s0 || s0 !== "prefer-dark", iface.get_string("color-scheme"));
-  if (by("Night Light")) { const n = nl.get_boolean("night-light-enabled"); await hit(by("Night Light").button); ok("gece ışığı", nl.get_boolean("night-light-enabled") === !n); }
-  await hit(by("dnd").button); ok("rahatsız etme", !nt.get_boolean("show-banners") && by("dnd").checked); await hit(by("dnd").button);
+  if (by("Night Light")) { const n = nl.get_boolean("night-light-enabled"); await hit(by("Night Light").button); await late("gece ışığı", () => nl.get_boolean("night-light-enabled") === !n); }
+  await hit(by("dnd").button); await late("rahatsız etme", () => !nt.get_boolean("show-banners") && by("dnd").checked); await hit(by("dnd").button);
   const h = d.target.height, rows = T().length; fake.visible = false; await wait(700); ok("düğme gizlenince kutucuk kalkıyor", T().length === rows - 1 && bar0(), d.target.height + "/" + h); function bar0() { return rows % 2 ? d.target.height < h : d.target.height === h; } fake.visible = true; await wait(500);
   const br = c.sliders.find(x => x.item === qs._brightness.quickSettingsItems[0]); ok("parlaklık bağlı", !!br); br.item.visible = true; br.item.slider.value = .3; await wait(700); ok("parlaklık satırı çıkıyor ve izliyor", br.row.visible && Math.abs(br.slider.value - .3) < .01); br.slider.value = .6; ok("parlaklık geri yazılıyor", Math.abs(br.item.slider.value - .6) < .01); global.SHOT = "d2"; await wait(900);
   ok("sistem düğmeleri", c.system.get_children().length >= 3, c.system.get_children().length); await hit(f.arrow); ok("ok, Ubuntu'nun menüsünü açıyor", await until(() => qs.menu.isOpen && fake.menu.isOpen && !b().drop)); await wait(400); global.SHOT = "d3"; await wait(900); qs.menu.close(); await wait(600);

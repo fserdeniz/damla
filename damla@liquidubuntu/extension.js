@@ -10,6 +10,7 @@ import {DragGuide} from './dragGuide.js';
 import {Drops} from './drops.js';
 import {Folders} from './folders.js';
 import {Helper} from './helper.js';
+import {setLanguage} from './i18n.js';
 import {closeSettings, openSettings, paced, read, unwatch, watch} from './settings.js';
 import {Shelf} from './shelf.js';
 import {TopBar} from './topBar.js';
@@ -25,6 +26,9 @@ export default class DamlaExtension extends Extension {
     enable() {
         const self = this;
         openSettings(this);
+        // Öteki izleyenlerden önce bağlanır: onlar çalışırken dil değişmiş olur
+        watch('language', () => setLanguage(read('language')), this);
+        setLanguage(read('language'));
         this._icons = new Map();
         this._docks = new Map();
         this._closingDrops = new Set();

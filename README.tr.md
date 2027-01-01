@@ -41,7 +41,7 @@ Kaldırmak için: `./damla-kur.sh --kaldir`
 
 - Görüntülerdeki yazı bilgisayarınızda okunur, hiçbir yere gönderilmez. Yalnızca sizin okuyabildiğiniz `~/.cache/damla/metin.json` dosyasında durur, seçeneği kapatınca silinir.
 - Damla tek bir bilgisayarda kullanıldı ve sanal ekranda sınandı. Çok monitörlü kullanımın daha çok denenmesi gerekiyor.
-- Arayüz şimdilik yalnızca Türkçe.
+- Arayüz Türkçe ve İngilizce. Sistem dilinize uyar; *Damla ayarları → Genel → Dil* satırından değiştirebilirsiniz. Yeni bir dil eklemek için [`lang/en.js`](damla@liquidubuntu/lang/en.js) dosyasını kopyalayıp çevirin ve [`i18n.js`](damla@liquidubuntu/i18n.js) içindeki listeye ekleyin.
 - GNOME Shell'in ve Ubuntu Dock'un iç parçalarını kullandığı için başka GNOME sürümlerinde bozulabilir.
 
 ## Sınamalar
@@ -51,6 +51,7 @@ Kaldırmak için: `./damla-kur.sh --kaldir`
 ```bash
 DAMLA_SADE=1 test/ayar.sh      # ayarlar
 DAMLA_SADE=1 test/birlik.sh    # birleşik pencereler ve düzenler
+DAMLA_SADE=1 test/dil.sh       # İngilizce arayüz ve dil değiştirme
 DAMLA_SADE=1 test/tanitim.sh   # yukarıdaki görüntüleri yeniden üretir
 ```
 

@@ -31,6 +31,7 @@ export function watch(key, callback, owner) {
 
 export const unwatch = owner => store?.disconnectObject(owner);
 
+/// Varsayılanlara dönünce sıfırlananlar; dil bir zevk değil, yerinde kalır
 export const KEYS = ['big-window', 'gap', 'join-windows', 'window-drops', 'folder-drops', 'clock-drop',
     'shelf', 'shelf-peek', 'shelf-text', 'speed'];
 

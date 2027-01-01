@@ -15,6 +15,11 @@ PAGES = [
     (shots, "6", (70, 70, 75), ["Uçuş bilgisi: İstanbul Ankara", "Kapı numarası 12"]),
     (desk, "masaustu", (10, 30, 70), ["Sipariş durumu: kargoya verildi", "Takip numarası 99120"]),
 ]
+if os.environ.get("DAMLA_DIL") == "en":
+    TEXTS = [["Meeting notes", "Budget review tomorrow afternoon", "Attendees: twelve people"], ["Invoice number 4471", "Due January 15", "Total 1,250.00"], PAGES[2][3],
+             ["Click to change your password", "Security settings"], ["Shopping list", "Bread, milk, eggs, strawberries"], ["Flight: Istanbul to Ankara", "Gate 12"],
+             ["Order status: shipped", "Tracking number 99120"]]
+    PAGES = [(*page[:3], text) for page, text in zip(PAGES, TEXTS)]
 for i, (folder, name, bg, lines) in enumerate(PAGES):
     image = Image.new("RGB", (1280, 720), bg)
     draw = ImageDraw.Draw(image)

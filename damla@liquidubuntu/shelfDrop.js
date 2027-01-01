@@ -7,6 +7,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {clamp01, cloneScene} from './drops.js';
 import {GlassEffect, MAX_LINKS, RoundEffect} from './glassEffect.js';
+import {t} from './i18n.js';
 import {Spring} from './spring.js';
 import {label} from './widgets.js';
 
@@ -90,7 +91,7 @@ class ShotCard extends Blob {
                 this[name].remove_style_pseudo_class('hover');
         }
         if (!this._said)
-            this._note.text = part === 'copy' ? 'Kopyala' : part === 'trash' ? 'Çöpe at' : this._match ?? this.item.age;
+            this._note.text = part === 'copy' ? t('Kopyala') : part === 'trash' ? t('Çöpe at') : this._match ?? this.item.age;
         this._placeNote();
     }
 
@@ -164,7 +165,7 @@ class SearchBox extends Blob {
             icon_name: 'edit-find-symbolic', icon_size: 15, y_align: Clutter.ActorAlign.CENTER,
         }));
         this.entry = new St.Entry({
-            style_class: 'damla-search', hint_text: 'Görüntülerdeki yazıda ara', can_focus: true,
+            style_class: 'damla-search', hint_text: t('Görüntülerdeki yazıda ara'), can_focus: true,
             x_expand: true, y_align: Clutter.ActorAlign.CENTER,
         });
         this._clear = new St.Icon({

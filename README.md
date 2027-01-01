@@ -10,11 +10,11 @@ Damla ("drop" in Turkish) is a GNOME Shell extension that adds liquid-glass drop
 
 | | |
 |---|---|
-| ![Window previews above the dock](docs/dock.png) | **Dock.** Hover an app to see its windows, minimized ones included. Drag a file onto a preview and that window comes to you. While dragging, hover a folder to open it and keep going deeper. |
-| ![Quick settings in a glass drop](docs/durum.png) | **Status.** Sound, brightness, Wi-Fi, Bluetooth, power mode and battery. The Wi-Fi, Bluetooth and power lists open inside the same drop. |
-| ![Clock and music](docs/saat.png) | **Clock.** Time, date and controls for the music that is playing. |
-| ![Screenshot shelf](docs/raf.png) | **Screenshot shelf.** Recent screenshots at the left edge. Drag them into any app, copy or delete them, or search for text inside them. |
-| ![Settings](docs/ayarlar.png) | **Settings.** Open the status drop and click *Damla ayarları* at the bottom. Changes apply right away. |
+| ![Window previews above the dock](docs/en/dock.png) | **Dock.** Hover an app to see its windows, minimized ones included. Drag a file onto a preview and that window comes to you. While dragging, hover a folder to open it and keep going deeper. |
+| ![Quick settings in a glass drop](docs/en/durum.png) | **Status.** Sound, brightness, Wi-Fi, Bluetooth, power mode and battery. The Wi-Fi, Bluetooth and power lists open inside the same drop. |
+| ![Clock and music](docs/en/saat.png) | **Clock.** Time, date and controls for the music that is playing. |
+| ![Screenshot shelf](docs/en/raf.png) | **Screenshot shelf.** Recent screenshots at the left edge. Drag them into any app, copy or delete them, or search for text inside them. |
+| ![Settings](docs/en/ayarlar.png) | **Settings.** Open the status drop and click *Damla settings* at the bottom. Changes apply right away. |
 
 **Joined windows.** Drag one window next to another and pause; they join with glass. Joined windows move, minimize and come forward together. Drag the glass to resize both sides. Hover it for layouts, and for the scissors that separate the windows.
 
@@ -35,11 +35,11 @@ cd damla
 
 Then press `Alt+F2`, type `r` and press `Enter`. No `sudo` is needed; everything goes into your home folder. If Tesseract is installed, the script also downloads the Turkish recognition data from Ubuntu's package archive.
 
-To remove it: `./damla-kur.sh --kaldir`
+To remove it: `./damla-kur.sh --remove`
 
 ## Good to know
 
-- **The interface is in Turkish only for now.** Help with translations is welcome.
+- The interface is in English and Turkish. It follows your system language, and you can change it under *Damla settings → General → Language*. To add a language, copy [`lang/en.js`](damla@liquidubuntu/lang/en.js), translate it and list it in [`i18n.js`](damla@liquidubuntu/i18n.js).
 - Screenshot text is read on your computer and never sent anywhere. It is cached in `~/.cache/damla/metin.json`, readable only by you. Turning the option off deletes it.
 - Damla has been used on one machine and tested in a virtual display. Multi-monitor setups need more testing.
 - Damla uses private parts of GNOME Shell and Ubuntu Dock, so other GNOME versions may break it.
@@ -51,6 +51,7 @@ The scripts in [`test/`](test/) start a separate GNOME session on an invisible d
 ```bash
 DAMLA_SADE=1 test/ayar.sh      # settings
 DAMLA_SADE=1 test/birlik.sh    # joined windows and layouts
+DAMLA_SADE=1 test/dil.sh       # English interface and switching languages
 DAMLA_SADE=1 test/tanitim.sh   # regenerate the pictures above
 ```
 

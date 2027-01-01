@@ -6,6 +6,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {call, listFolder} from './files.js';
 import {FolderDrop} from './folderDrop.js';
+import {mark, t} from './i18n.js';
 import {read} from './settings.js';
 
 const ENTER = 450;          // klasörün üstünde bekleme (ms)
@@ -182,7 +183,7 @@ export class Folders {
         if (!places.length || cancellable !== this._cancellable || !cancellable || this._openPath === 'yerler')
             return;
         const folder = {
-            path: 'yerler', uri: null, name: 'Klasörler', writable: false,
+            path: 'yerler', uri: null, name: t('Klasörler'), writable: false,
             gicon: new Gio.ThemedIcon({name: 'folder-symbolic'}),
         };
         this._open(folder, places, anchor, true, beside);
@@ -195,7 +196,7 @@ export class Folders {
             if (path)
                 files.push(Gio.File.new_for_path(path));
         }
-        const names = new Map([[files[0].get_uri(), 'Ev']]);
+        const names = new Map([[files[0].get_uri(), t('Ev')]]);
         try {
             const [bytes] = await call(Gio.File.new_for_path(
                 GLib.build_filenamev([GLib.get_user_config_dir(), 'gtk-3.0', 'bookmarks'])),
@@ -387,7 +388,7 @@ export class Folders {
         const destination = Gio.File.new_for_uri(target);
         const sources = files.filter(u => !(move && Gio.File.new_for_uri(u).get_parent()?.equal(destination)));
         if (!files.length) {
-            Main.notifyError('Klasöre konulamadı', 'Yalnızca dosya ve klasörler bırakılabilir.');
+            Main.notifyError(t('Klasöre konulamadı'), t('Yalnızca dosya ve klasörler bırakılabilir.'));
             return;
         }
         if (!sources.length)
@@ -401,11 +402,12 @@ export class Folders {
                 new GLib.Variant('(assa{sv})', [sources, target, {}]),
                 null, Gio.DBusCallFlags.NONE, -1, null);
             const name = destination.get_basename();
-            const what = sources.length > 1 ? `${sources.length} öğe ` : '';
-            Main.osdWindowManager.show(-1, new Gio.ThemedIcon({name: 'folder-symbolic'}),
-                `${what}“${name}” klasörüne ${moving ? 'taşınıyor' : 'kopyalanıyor'}`);
+            const text = sources.length > 1
+                ? t(moving ? mark('{} öğe “{}” klasörüne taşınıyor') : mark('{} öğe “{}” klasörüne kopyalanıyor'), sources.length, name)
+                : t(moving ? mark('“{}” klasörüne taşınıyor') : mark('“{}” klasörüne kopyalanıyor'), name);
+            Main.osdWindowManager.show(-1, new Gio.ThemedIcon({name: 'folder-symbolic'}), text);
         } catch (e) {
-            Main.notifyError('Klasöre konulamadı', e.message);
+            Main.notifyError(t('Klasöre konulamadı'), e.message);
         }
     }
 

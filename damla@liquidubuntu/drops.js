@@ -7,6 +7,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {GlassEffect, MAX_LINKS, RoundEffect} from './glassEffect.js';
+import {t} from './i18n.js';
 import {Spring} from './spring.js';
 import {layoutCards, PADDING, PILL_GAP, PILL_HEIGHT} from './layout.js';
 
@@ -87,7 +88,7 @@ class Card {
         this.pill.add_child(this.title);
         if (metaWindow.minimized) {
             const badge = new St.Label({
-                text: 'Küçültülmüş', style_class: 'damla-badge',
+                text: t('Küçültülmüş'), style_class: 'damla-badge',
                 y_align: Clutter.ActorAlign.CENTER,
             });
             // Yer daralınca rozet değil, pencere adı kısalsın

@@ -6,6 +6,7 @@ import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import {t} from './i18n.js';
 import {ListPage} from './listPage.js';
 import {label} from './widgets.js';
 
@@ -51,7 +52,7 @@ export class WifiPage extends ListPage {
     }
 
     get emptyText() {
-        return this.on ? 'Ağlar aranıyor…' : 'Wi-Fi kapalı';
+        return this.on ? t('Ağlar aranıyor…') : t('Wi-Fi kapalı');
     }
 
     /// Şifre yazılırken ve bağlanırken imleç uzaklaşsa da damla kapanmasın
@@ -79,7 +80,7 @@ export class WifiPage extends ListPage {
         this._form = new St.BoxLayout({style_class: 'damla-stack', vertical: true});
         this._hint = label('damla-subtitle');
         this.entry = new St.PasswordEntry({
-            style_class: 'damla-entry', hint_text: 'Şifre', can_focus: true, x_expand: true,
+            style_class: 'damla-entry', hint_text: t('Şifre'), can_focus: true, x_expand: true,
         });
         this.entry.clutter_text.connect('text-changed', () => this._syncForm());
         this.entry.clutter_text.connect('activate', () => this._submit());
@@ -90,9 +91,9 @@ export class WifiPage extends ListPage {
             return Clutter.EVENT_STOP;
         });
         const buttons = new St.BoxLayout({style_class: 'damla-row', x_align: Clutter.ActorAlign.END, x_expand: true});
-        this.cancel = new St.Button({style_class: 'damla-text-button', label: 'Vazgeç'});
+        this.cancel = new St.Button({style_class: 'damla-text-button', label: t('Vazgeç')});
         this.cancel.connect('clicked', () => this._cancelPrompt());
-        this.connect = new St.Button({style_class: 'damla-text-button suggested', label: 'Bağlan'});
+        this.connect = new St.Button({style_class: 'damla-text-button suggested', label: t('Bağlan')});
         this.connect.connect('clicked', () => this._submit());
         buttons.add_child(this.cancel);
         buttons.add_child(this.connect);
@@ -117,12 +118,12 @@ export class WifiPage extends ListPage {
 
     _status(network, connected) {
         if (connected)
-            return 'Bağlı';
+            return t('Bağlı');
         if (network === this._pending || network.is_active)
-            return 'Bağlanıyor…';
+            return t('Bağlanıyor…');
         if (network === this._failed)
-            return 'Bağlanılamadı';
-        return network.hasConnections() ? 'Kayıtlı' : '';
+            return t('Bağlanılamadı');
+        return network.hasConnections() ? t('Kayıtlı') : '';
     }
 
     items() {
@@ -227,7 +228,7 @@ export class WifiPage extends ListPage {
             destroy: () => {},
             cancel: () => this._cancelPrompt(),
         };
-        this._hint.text = this._tried ? 'Şifre yanlış, tekrar deneyin' : 'Bu ağ için şifre gerekli';
+        this._hint.text = this._tried ? t('Şifre yanlış, tekrar deneyin') : t('Bu ağ için şifre gerekli');
         this.entry.text = '';
         this._syncForm();
         this._syncView();
