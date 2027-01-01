@@ -8,24 +8,45 @@ vec4 at(vec2 p) {
     return texture2D(tex, (p + 2.0) / size);        // doku aktörden 2 px önce başlar
 }
 
-// Dolu yeri p'de biten satırın zemin rengi. Kenara yakın yerde kaydırma çubuğu, biraz
-// içeride harfler olabilir: içerideki noktalardan kenara en çok benzeyeni zemindir.
-vec4 ground(vec2 p) {
-    vec4 rim = at(p - vec2(9.0, 0.0));
-    if (p.y < 48.0)
-        return rim;                                 // başlıkta düğmeler var, içeri girme
-    vec4 best = rim;
-    float least = 9.0;
-    for (int i = -3; i <= 3; i++) {
-        vec4 c = at(vec2(p.x - 18.0, clamp(p.y + float(i) * 4.0, 49.0, full.y - 4.0)));
-        vec4 gap = abs(c - rim);
-        float d = gap.r + gap.g + gap.b + gap.a + abs(float(i)) * 0.004;
-        if (d < least) {
-            least = d;
-            best = c;
+// Yedi renkten ötekilere en çok benzeyeni. Zemin çoğunluktadır; harfler, kaydırma
+// çubuğu ve ince çizgiler azınlıkta kaldığından seçilmez.
+vec4 common(vec4 c[7]) {
+    vec4 best = c[0];
+    float least = 99.0;
+    for (int i = 0; i < 7; i++) {
+        float sum = 0.0;
+        for (int k = 0; k < 7; k++) {
+            vec4 gap = abs(c[i] - c[k]);
+            sum += min(gap.r + gap.g + gap.b + gap.a, 0.3);
+        }
+        if (sum < least) {
+            least = sum;
+            best = c[i];
         }
     }
     return best;
+}
+
+// Dolu yeri p'de biten satırın zemin rengi
+vec4 ground(vec2 p) {
+    if (p.y < 48.0)
+        return at(p - vec2(9.0, 0.0));              // başlıkta düğmeler var, içeri girme
+    vec4 c[7];
+    for (int i = 0; i < 7; i++) {
+        float inside = 9.0 + 9.0 * mod(float(i), 3.0);
+        c[i] = at(vec2(p.x - inside, clamp(p.y + float(i - 3) * 4.0, 49.0, full.y - 4.0)));
+    }
+    return common(c);
+}
+
+// Dolu yeri p'de biten sütunun zemin rengi; durum çubuğunun yazıları en altta değildir
+vec4 floorAt(vec2 p) {
+    vec4 c[7];
+    for (int i = 0; i < 7; i++) {
+        float up = 3.0 + 2.5 * mod(float(i), 3.0);
+        c[i] = at(vec2(clamp(p.x + float(i - 3) * 2.5, 4.0, full.x - 4.0), p.y - up));
+    }
+    return common(c);
 }
 
 // Görüntünün bittiği ya da uygulamanın henüz çizmediği (saydam) yer, o satırın zemin
@@ -35,8 +56,11 @@ vec4 filled(vec2 p) {
     vec2 q = min(p, last);
     bool wide = shown.x > full.x + 0.5 && p.x > last.x - 3.0;
     bool tall = shown.y > full.y + 0.5 && p.y > last.y - 3.0;
-    if (tall)
+    if (tall) {
         q.y = last.y - 9.0;
+        if (!wide && at(q).a > 0.5)
+            return floorAt(vec2(q.x, last.y));
+    }
     vec4 col = at(q);
     if (!wide && col.a > 0.5 && at(vec2(min(q.x + 4.0, last.x), q.y)).a > 0.5 && at(vec2(q.x, min(q.y + 4.0, last.y))).a > 0.5)
         return col;
@@ -50,7 +74,7 @@ vec4 filled(vec2 p) {
         float y = last.y - float(i) * (8.0 + float(i) * 0.6);
         if (y < 24.0) break;
         if (y > q.y + 4.0) continue;
-        if (at(vec2(q.x, y)).a > 0.5) return at(vec2(q.x, y - 9.0));
+        if (at(vec2(q.x, y)).a > 0.5) return floorAt(vec2(q.x, y));
     }
     return col;
 }

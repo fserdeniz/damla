@@ -52,7 +52,6 @@ Kaldırmak için: `./damla-kur.sh --kaldir`
 DAMLA_SADE=1 test/ayar.sh      # ayarlar
 DAMLA_SADE=1 test/birlik.sh    # birleşik pencereler ve düzenler
 DAMLA_SADE=1 test/dil.sh       # İngilizce arayüz ve dil değiştirme
-DAMLA_SADE=1 test/tanitim.sh   # yukarıdaki görüntüleri yeniden üretir
 ```
 
 Sınama oturumu gerçek sistem veri yoluna bağlıdır. Gerçek Wi-Fi, Bluetooth ya da güç düğmelerine tıklayan sınama yazmayın.
@@ -61,7 +60,7 @@ Sınama oturumu gerçek sistem veri yoluna bağlıdır. Gerçek Wi-Fi, Bluetooth
 
 Fikir, macOS için yapılmış [MorphGlass](https://morphglass.app/) uygulamasından geldi. Damla bağımsız bir projedir, onunla ortak kodu ya da bağı yoktur.
 
-Görüntülerdeki duvar kâğıdı, Ubuntu 24.04'ün duvar kâğıtlarından mizuno'nun *Northan lights* çalışmasıdır.
+Görüntülerde gerçek uygulamalar, uydurma içerikle görünür. Duvar kâğıdı (mizuno, *Northan lights*) ve fotoğraflar (orbitelambda, Tibor Mokanszki, amaral) Ubuntu 24.04'ün duvar kâğıtlarındandır; lisansları [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Lisans
 

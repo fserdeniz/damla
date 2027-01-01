@@ -52,7 +52,6 @@ The scripts in [`test/`](test/) start a separate GNOME session on an invisible d
 DAMLA_SADE=1 test/ayar.sh      # settings
 DAMLA_SADE=1 test/birlik.sh    # joined windows and layouts
 DAMLA_SADE=1 test/dil.sh       # English interface and switching languages
-DAMLA_SADE=1 test/tanitim.sh   # regenerate the pictures above
 ```
 
 The test session still talks to the real system bus. Do not write tests that click the real Wi-Fi, Bluetooth or power controls.
@@ -61,7 +60,7 @@ The test session still talks to the real system bus. Do not write tests that cli
 
 Inspired by [MorphGlass](https://morphglass.app/) for macOS. Damla is an independent project, shares no code with it and is not affiliated with it.
 
-The wallpaper in the pictures is *Northan lights* by mizuno, from Ubuntu 24.04's wallpaper collection.
+The pictures show real applications with made-up content. The wallpaper (*Northan lights* by mizuno) and the photos in them (by orbitelambda, Tibor Mokanszki and amaral) come from Ubuntu 24.04's wallpaper collection, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## License
 

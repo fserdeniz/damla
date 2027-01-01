@@ -1,5 +1,4 @@
 """Test pencereleri: windows.py UYGULAMA_KİMLİĞİ ADET. Sürüklenebilir ve bırakılanı stdout'a yazar."""
-import os
 import sys
 import gi
 gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1")
@@ -7,8 +6,6 @@ from gi.repository import Adw, Gdk, Gio, GObject, Gtk
 
 app_id, count = sys.argv[1], int(sys.argv[2])
 NAMES = ["Belgeler", "İndirilenler", "Resimler", "Müzik", "Projeler", "Videolar"]
-if os.environ.get("DAMLA_DIL") == "en":
-    NAMES = ["Documents", "Downloads", "Pictures", "Music", "Projects", "Videos"]
 SIZES = [(900, 560), (760, 560), (980, 540), (560, 640), (420, 520), (1100, 640)]
 
 def activate(app):
