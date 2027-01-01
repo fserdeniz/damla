@@ -6,7 +6,7 @@ import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {LAYOUTS} from './arrange.js';
-import {BondGlass, seamOf} from './bondGlass.js';
+import {BondGlass, seamOf, shownRect} from './bondGlass.js';
 import {layoutIcon} from './layoutIcon.js';
 import {read, windowGap} from './settings.js';
 import {LiveResize} from './windowSkin.js';
@@ -153,7 +153,7 @@ export class Bonds {
 
     _cut(link, animate = true) {
         this._links = this._links.filter(l => l !== link);
-        if (this._hovered === link)
+        if (this._hovered === link || this._hoverNext === link)
             this._cancelHover();
         if (this._drag?.link === link)
             this._endDrag();
@@ -412,7 +412,7 @@ export class Bonds {
         const group = this.group(window);
         this._grab = {
             window, moving, edges: {},
-            start: new Map(isFull(window) ? [] : group.filter(w => !isFull(w)).map(w => [w, copy(w.get_frame_rect())])),
+            start: new Map(isFull(window) ? [] : group.filter(w => !isFull(w)).map(w => [w, copy(shownRect(w))])),
         };
         if (moving && op !== Meta.GrabOp.KEYBOARD_MOVING && read('join-windows')) {
             this._trail = [];
@@ -444,14 +444,15 @@ export class Bonds {
             this._join(window, near, preview.glass);
         else
             this._leave(preview?.glass);
+        // Komşusu bu sırada kapanmış olabilir; kılıflar her durumda kalkar
+        if (!grab.moving)
+            this._endLive();
         if (!this._windows.has(window))
             return;
         if (!near && grab.moving)
             this._pullBack(grab);
-        else if (!grab.moving) {
-            this._endLive();
+        else if (!grab.moving)
             this._seat(window);
-        }
         this._verifySoon(window);
     }
 
@@ -470,7 +471,7 @@ export class Bonds {
 
     _follow() {
         const {window, start} = this._grab;
-        const from = start.get(window), now = window.get_frame_rect();
+        const from = start.get(window), now = shownRect(window);
         // Ubuntu'nun yaslama eklentisi tutunca boyutu geri veriyor; yalnızca konum izlenir
         const dx = now.x - from.x, dy = now.y - from.y;
         this.apply(() => {
@@ -619,7 +620,7 @@ export class Bonds {
         const area = Main.layoutManager.getWorkAreaForMonitor(global.display.get_current_monitor());
         if (px < area.x + SCREEN_EDGE || px >= area.x + area.width - SCREEN_EDGE || py < area.y + SCREEN_EDGE)
             return null;
-        const group = this.group(window), mine = window.get_frame_rect(), wanted = windowGap();
+        const group = this.group(window), mine = shownRect(window), wanted = windowGap();
         let best = null;
         for (const {metaWindow: other} of global.get_window_actors()) {
             if (group.includes(other) || !this._joinable(other))
@@ -780,8 +781,10 @@ export class Bonds {
         if (this._hovered === link)
             return;
         this._cancelHover(true);
+        this._hoverNext = link;
         this._hoverId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, HOVER_DWELL, () => {
             this._hoverId = 0;
+            this._hoverNext = null;
             this._hovered = link;
             this._fillButton(link);
             link.glass.setHover(this._buttonLength, this._buttonShift);
@@ -821,7 +824,7 @@ export class Bonds {
             this[id] = 0;
         }
         const link = this._hovered;
-        this._hovered = null;
+        this._hovered = this._hoverNext = null;
         this._button.hide();
         link?.glass.setHover(0);
         if (!keepCursor && link)

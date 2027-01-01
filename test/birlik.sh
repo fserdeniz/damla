@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # birlik.sh [senaryolar...] : pencereleri camla birleştirme. birles boyut birlikte ayril uyg (gerçek uygulamalar) dosya
-#   düzenler: duz-hepsi duz-grup duz-uyg
-set -u; cd "$(dirname "$0")"; B=$(mktemp -d "${TMPDIR:-/tmp}/damla-birlik.XXXX") || exit 1; n=110; son=0; VS=${*:-birles boyut birlikte ayril uyg dosya duz-hepsi duz-grup duz-uyg}; echo "klasör: $B"
+#   düzenler: duz-hepsi duz-grup duz-ustuste duz-uyg
+set -u; cd "$(dirname "$0")"; B=$(mktemp -d "${TMPDIR:-/tmp}/damla-birlik.XXXX") || exit 1; n=110; son=0; VS=${*:-birles boyut birlikte ayril uyg dosya duz-hepsi duz-grup duz-ustuste duz-uyg}; echo "klasör: $B"
 for v in $VS; do n=$((n+1)); while [ $(jobs -rp | wc -l) -ge 5 ]; do wait -n; done; (
   export DAMLA_LAB=$B/$v DAMLA_DISPLAY=$n DAMLA_EXT="'tiling-assistant@ubuntu.com'"; mkdir -p $DAMLA_LAB
   js=birlik.js say=3; case $v in duz-*) js=duzen.js say=4;; esac; [[ $v = *uyg ]] && say=3

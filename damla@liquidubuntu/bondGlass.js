@@ -49,9 +49,9 @@ const BondEffect = GObject.registerClass({
 
 /// Pencere katmanına eklediğimiz aktörler; camın arkasındaki görüntüye girmezler
 export const overlays = new Set();
-/// Boyu değişirken pencerenin ekranda görünen yeri: pencere -> dikdörtgen
+/// Boyu değişirken ya da başlığından sürüklenirken pencerenin ekranda görünen yeri: pencere -> dikdörtgen
 export const shownRects = new Map();
-const shownRect = window => shownRects.get(window) ?? window.get_frame_rect();
+export const shownRect = window => shownRects.get(window) ?? window.get_frame_rect();
 
 /// Pencereyi yerleştirir, aldığı boyu döndürür. Satır satır büyüyen pencereler
 /// (Terminal) tek çağrıda yalnızca boy değiştirebiliyor; konum ayrıca verilir.

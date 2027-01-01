@@ -15,6 +15,7 @@ import {setLanguage, t} from './i18n.js';
 import {NameCard} from './nameForm.js';
 import {closeSettings, openSettings, paced, read, unwatch, watch} from './settings.js';
 import {Shelf} from './shelf.js';
+import {TitleDrag} from './titleDrag.js';
 import {TopBar} from './topBar.js';
 
 const DOCKS = ['ubuntu-dock@ubuntu.com', 'dash-to-dock@micxgx.gmail.com'];
@@ -51,6 +52,8 @@ export default class DamlaExtension extends Extension {
                 return self._drops;
             },
         });
+        // Bonds'tan önce bağlanır: taşıma bitince pencere yerine konmuş olur
+        this._titleDrag = new TitleDrag();
         this._bonds = new Bonds({
             isAway: window => this._guide?.isAway(window) ?? false,
             arrange: (kind, windows) => this._arranger.arrange(kind, windows),
@@ -68,6 +71,8 @@ export default class DamlaExtension extends Extension {
         unwatch(this);
         this._shelf?.destroy();
         this._shelf = null;
+        this._titleDrag.destroy();
+        this._titleDrag = null;
         this._topBar.destroy();
         this._topBar = null;
         this._card?.close(false);

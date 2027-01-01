@@ -41,6 +41,22 @@ const SkinEffect = GObject.registerClass({
     }
 });
 
+/// Kılıfların gizlediği pencerelerin görüntüsü -> üstündeki kılıf sayısı. Bir hareket bitmeden
+/// ötekisi başlarsa ikinci kılıf gelir; pencereyi ancak sonuncusu geri getirir.
+const hidden = new Map();
+
+function show(source, alive) {
+    const left = hidden.get(source) - 1;
+    if (left) {
+        hidden.set(source, left);
+        return;
+    }
+    hidden.delete(source);
+    // O anki değer saklanmaz: pencere açılırken ya da başka kılıfın altındayken yanlış olur
+    if (alive)
+        source.opacity = 255;
+}
+
 /// Boyu değişen pencerenin yerine geçen görüntü. Uygulama yeni boyunu çizene kadar
 /// eski hali, esnemeden, görünmeye devam eder.
 export class WindowSkin {
@@ -48,7 +64,7 @@ export class WindowSkin {
     constructor(window, bounds, onGone = null) {
         this.window = window;
         this._source = window.get_compositor_private();
-        this._opacity = this._source.opacity;
+        hidden.set(this._source, (hidden.get(this._source) ?? 0) + 1);
         this._bounds = bounds;
         this.actor = new Clutter.Actor();
         // Zemin (pencerenin arkasındaki bulanıklık) ile uygulamanın çizdiği ayrı durur:
@@ -186,8 +202,7 @@ export class WindowSkin {
             return;
         this._given = true;
         shownRects.delete(this.window);
-        if (this.window.get_compositor_private() === this._source)
-            this._source.opacity = this._opacity;
+        show(this._source, this.window.get_compositor_private() === this._source);
     }
 
     destroy() {

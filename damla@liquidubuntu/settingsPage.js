@@ -17,6 +17,7 @@ const SECTIONS = [
         {key: 'big-window', name: mark('Düzen değişince'), wide: true, choices: [['stay', mark('Herkes yerinde kalsın')], ['front', mark('Öndeki büyüsün')]]},
         {key: 'gap', name: mark('Pencere aralığı'), choices: [['narrow', mark('Dar')], ['normal', mark('Normal')], ['wide', mark('Geniş')]]},
         {key: 'join-windows', name: mark('Yaklaştırınca camla birleştir')},
+        {key: 'title-drag', name: mark('Başlığın her yerinden taşı')},
     ]],
     [mark('Dock'), [
         {key: 'window-drops', name: mark('Üstüne gelince pencere damlaları')},

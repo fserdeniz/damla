@@ -101,6 +101,7 @@ export default {
     'Normal': 'Normal',
     'Geniş': 'Wide',
     'Yaklaştırınca camla birleştir': 'Join windows brought close',
+    'Başlığın her yerinden taşı': 'Drag by the whole title bar',
     'Dock': 'Dock',
     'Üstüne gelince pencere damlaları': 'Window previews on hover',
     'Dosya sürüklerken klasörlere gir': 'Open folders while dragging files',

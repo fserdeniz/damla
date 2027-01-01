@@ -20,6 +20,8 @@ Damla ("drop" in Turkish) is a GNOME Shell extension that adds liquid-glass drop
 
 **Window groups.** The bookmark button on the glass saves joined windows under a name. Groups are listed in the status drop; click one and its closed apps start, every window returns to its place and they join again. Files reopens the same folder. Other apps decide for themselves which document to open.
 
+**Drag by the whole title bar.** Some apps fill their title bar with buttons and a search box, leaving little room to grab. With Damla you can press and drag anywhere on it, and a plain click still reaches the button. Text fields and browser tabs keep their own dragging. This works on X11; you can turn it off in the settings.
+
 ## Requirements
 
 - Ubuntu 24.04 (GNOME 46)
@@ -54,6 +56,7 @@ The scripts in [`test/`](test/) start a separate GNOME session on an invisible d
 DAMLA_SADE=1 test/ayar.sh      # settings
 DAMLA_SADE=1 test/birlik.sh    # joined windows and layouts
 DAMLA_SADE=1 test/grup.sh      # saving and opening window groups
+DAMLA_SADE=1 test/baslik.sh    # dragging by the title bar
 DAMLA_SADE=1 test/dil.sh       # English interface and switching languages
 ```
 
