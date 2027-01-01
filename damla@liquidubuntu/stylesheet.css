@@ -1,0 +1,431 @@
+.damla-pill {
+  padding: 0 10px;
+  spacing: 6px;
+  color: white;
+  font-weight: 600;
+  font-size: 10.5pt;
+}
+
+.damla-badge {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  font-size: 8.5pt;
+}
+
+.damla-close {
+  padding: 5px;
+  border-radius: 99px;
+  background-color: rgba(20, 20, 24, 0.75);
+  color: white;
+}
+
+.damla-close:hover {
+  background-color: rgb(224, 64, 64);
+}
+
+.damla-panel {
+  padding: 16px 18px;
+  spacing: 12px;
+  color: white;
+}
+
+.damla-stack {
+  spacing: 12px;
+}
+
+.damla-time {
+  font-size: 38pt;
+  font-weight: 300;
+  font-feature-settings: "tnum";
+}
+
+.damla-date {
+  font-size: 11.5pt;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.damla-media {
+  spacing: 6px;
+  padding: 10px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.damla-cover {
+  margin-right: 6px;
+}
+
+.damla-row {
+  spacing: 10px;
+}
+
+.damla-battery {
+  spacing: 9px;
+}
+
+.damla-battery-icon {
+  margin: 0 8px;
+}
+
+.damla-title {
+  font-size: 11pt;
+  font-weight: 600;
+}
+
+.damla-subtitle {
+  font-size: 10pt;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.damla-percent {
+  min-width: 42px;
+  text-align: right;
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.damla-button {
+  padding: 8px;
+  border-radius: 99px;
+  color: white;
+}
+
+.damla-button:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.damla-button:active {
+  background-color: rgba(255, 255, 255, 0.28);
+}
+
+.damla-track {
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.20);
+}
+
+.damla-fill {
+  border-radius: 3px;
+  background-color: white;
+}
+
+.damla-fill.charging {
+  background-color: rgb(80, 210, 110);
+}
+
+.damla-fill.low {
+  background-color: rgb(240, 80, 70);
+}
+
+.damla-tile {
+  height: 52px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.damla-tile:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.damla-tile-main {
+  padding: 0 4px 0 10px;
+  border-radius: 16px;
+}
+
+.damla-tile-main:active {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+.damla-tile-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 9px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: white;
+}
+
+.damla-tile-icon:checked {
+  background-color: rgb(53, 132, 228);
+}
+
+.damla-tile-title {
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: white;
+}
+
+.damla-tile-subtitle {
+  font-size: 9pt;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.damla-tile-arrow {
+  padding: 8px;
+  margin-right: 4px;
+  border-radius: 99px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.damla-tile-arrow:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.damla-system {
+  spacing: 22px;
+}
+
+.damla-heading {
+  font-size: 12.5pt;
+  font-weight: 700;
+}
+
+.damla-network {
+  padding: 0 20px 0 12px;
+  border-radius: 12px;
+  color: white;
+}
+
+.damla-network:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.damla-network:checked {
+  background-color: rgba(53, 132, 228, 0.55);
+}
+
+.damla-network-icon {
+  -st-icon-style: symbolic;
+}
+
+.damla-network-name {
+  font-size: 10.5pt;
+  font-weight: 600;
+}
+
+.damla-message {
+  padding: 18px 0;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.damla-entry {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(0, 0, 0, 0.25);
+  color: white;
+  caret-color: white;
+  selection-background-color: rgb(53, 132, 228);
+}
+
+.damla-entry:focus {
+  border-color: rgb(53, 132, 228);
+}
+
+.damla-text-button {
+  padding: 8px 16px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: white;
+  font-weight: 600;
+}
+
+.damla-text-button:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.damla-text-button.suggested {
+  background-color: rgb(53, 132, 228);
+}
+
+.damla-text-button.suggested:hover {
+  background-color: rgb(80, 152, 240);
+}
+
+.damla-nub {
+  border-radius: 0 6px 6px 0;
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-left-width: 0;
+}
+
+.damla-nub:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.damla-shelf-button {
+  border-radius: 99px;
+  background-color: rgba(20, 20, 24, 0.78);
+  color: white;
+}
+
+.damla-shelf-button:hover {
+  background-color: rgb(53, 132, 228);
+}
+
+.damla-shelf-note {
+  padding: 3px 9px;
+  border-radius: 99px;
+  background-color: rgba(20, 20, 24, 0.78);
+  color: white;
+  font-size: 9pt;
+  font-weight: 600;
+}
+
+.damla-search {
+  padding: 0;
+  border-width: 0;
+  box-shadow: none;
+  background-color: transparent;
+  color: white;
+  caret-color: white;
+  selection-background-color: rgb(53, 132, 228);
+  font-size: 10.5pt;
+  font-weight: 500;
+}
+
+.damla-search:focus {
+  border-width: 0;
+  box-shadow: none;
+}
+
+.damla-folder {
+  padding: 0 10px;
+  spacing: 9px;
+  border-radius: 11px;
+  color: white;
+}
+
+.damla-folder:checked {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.damla-folder:hover {
+  background-color: rgba(53, 132, 228, 0.75);
+}
+
+.damla-folder-name {
+  font-size: 10.5pt;
+  font-weight: 500;
+}
+
+/* Birleşik pencereler: aradaki camın üstünde beliren makas ve düzenler */
+.damla-bond-cell {
+  color: white;
+  border-radius: 99px;
+}
+
+.damla-bond-cell:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.damla-layout-cell {
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.92);
+}
+
+/* Durum damlasında pencere düzenleri */
+.damla-layouts {
+  spacing: 4px;
+  padding: 4px 6px 4px 14px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+
+/* Ayarlar */
+.damla-footer {
+  padding: 6px 14px;
+  border-radius: 99px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 9.5pt;
+  font-weight: 600;
+}
+
+.damla-footer:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: white;
+}
+
+.damla-footer-row {
+  spacing: 7px;
+}
+
+.damla-section {
+  padding: 12px 10px 4px 10px;
+  font-size: 9pt;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.damla-setting {
+  min-height: 26px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  color: white;
+}
+
+.damla-setting:hover {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* En küçük boylar: küçük ekranda satırlar ezilmek yerine liste kayar */
+.damla-choice-row {
+  spacing: 10px;
+  min-height: 21.5pt;
+}
+
+.damla-choice-row.wide {
+  spacing: 7px;
+  min-height: 39pt;
+}
+
+.damla-choice-row:hover {
+  background-color: transparent;
+}
+
+.damla-setting-name {
+  font-size: 10.5pt;
+  font-weight: 500;
+}
+
+.damla-choices {
+  padding: 3px;
+  spacing: 2px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.damla-choice {
+  padding: 4px 11px;
+  border-radius: 99px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 9.5pt;
+  font-weight: 600;
+}
+
+.damla-choice:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.damla-choice:checked {
+  background-color: rgb(53, 132, 228);
+  color: white;
+}
+
+.damla-reset {
+  padding: 5px 12px;
+  border-radius: 99px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: white;
+  font-size: 9.5pt;
+  font-weight: 600;
+}
+
+.damla-reset:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}

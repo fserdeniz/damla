@@ -1,0 +1,9 @@
+{
+  "uuid": "damla@liquidubuntu",
+  "name": "Damla",
+  "description": "Dock'tan pencereler, üst bardan saat, müzik ve hızlı ayarlar, ekranın kenarından ekran görüntüleri cam damlalar halinde çıkar. Yan yana getirilen pencereler camla birleşir, tek tıkla düzene girer.\n\nLiquid-glass drops for the Ubuntu desktop: window previews, quick settings, a screenshot shelf and glass-joined windows.",
+  "url": "https://github.com/fserdeniz/damla",
+  "shell-version": ["46"],
+  "settings-schema": "org.gnome.shell.extensions.damla",
+  "version-name": "0.14"
+}

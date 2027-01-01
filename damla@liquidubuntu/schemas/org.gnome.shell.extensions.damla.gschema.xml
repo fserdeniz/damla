@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.damla" path="/org/gnome/shell/extensions/damla/">
+    <key name="big-window" type="s">
+      <choices><choice value="stay"/><choice value="front"/></choices>
+      <default>'stay'</default>
+      <summary>Düzen değişince büyük yere kim geçer: herkes yerinde ya da öndeki pencere</summary>
+    </key>
+    <key name="gap" type="s">
+      <choices><choice value="narrow"/><choice value="normal"/><choice value="wide"/></choices>
+      <default>'normal'</default>
+      <summary>Birleşik pencerelerin arası</summary>
+    </key>
+    <key name="join-windows" type="b">
+      <default>true</default>
+      <summary>Yaklaştırılan pencereler camla birleşir</summary>
+    </key>
+    <key name="window-drops" type="b">
+      <default>true</default>
+      <summary>Dock simgesinin üstüne gelince pencere damlaları</summary>
+    </key>
+    <key name="folder-drops" type="b">
+      <default>true</default>
+      <summary>Dosya sürüklerken klasörlerin içine girme</summary>
+    </key>
+    <key name="clock-drop" type="b">
+      <default>true</default>
+      <summary>Saat damlası</summary>
+    </key>
+    <key name="shelf" type="b">
+      <default>true</default>
+      <summary>Ekran görüntüsü rafı</summary>
+    </key>
+    <key name="shelf-peek" type="b">
+      <default>true</default>
+      <summary>Yeni ekran görüntüsü kendiliğinden belirir</summary>
+    </key>
+    <key name="shelf-text" type="b">
+      <default>true</default>
+      <summary>Arama için görüntülerdeki yazı okunur</summary>
+    </key>
+    <key name="speed" type="s">
+      <choices><choice value="fast"/><choice value="normal"/><choice value="calm"/></choices>
+      <default>'normal'</default>
+      <summary>Damlaların açılma hızı</summary>
+    </key>
+  </schema>
+</schemalist>
